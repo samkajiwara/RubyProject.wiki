@@ -90,7 +90,7 @@ Current Homepage Routed to
 - if none "No Scripts Found"
 - if existing it will print them in a list
 - gives option to create new script
-
+- (working on fixing this wiki entry)
     <pre><% if @scripts.blank? %>
           <p> No Scripts found. </p>
         <% else % >
@@ -102,3 +102,18 @@ Current Homepage Routed to
     </ul>
     <% end %>
     <p><%= link_to "Add new Script", {:action => 'new' }%></p></pre>
+
+Route: 
+
+    Rails.application.routes.draw do
+        get 'script/list'
+        get 'script/new'
+        post 'script/create'
+        patch 'script/update'
+        get 'script/list'
+        get 'script/show'
+        get 'script/edit'
+        get 'script/delete'
+        get 'script/update'
+        get 'script/show_clients'
+    end
