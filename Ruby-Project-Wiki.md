@@ -14,21 +14,21 @@ Script Creation:
 - Checks for null input value
 - Can create and erase itself
 
-    class Scripts < ActiveRecord::Migration[5.0]
+      class Scripts < ActiveRecord::Migration[5.0]
 
-     def self.up
+       def self.up
             create_table :scripts do |t|
                     t.column :input, :string, :limit => 100, :null =>false
                     t.column :description, :text
                     t.column :subject_id, :integer
                     t.column :created_at, :timestamp
             end
-     end
+       end
 
         def self.down
                 drop_table :scripts
         end
-    end
+      end
 
 Client Creation: 
 - (project/db/migrate/20170418201427_clients.rb)
