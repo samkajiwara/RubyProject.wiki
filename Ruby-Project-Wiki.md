@@ -180,43 +180,25 @@ Route:
 
 When running rake routes:
     
-rails@RubyOnRails:~/rails_project$ rake routes
+    rails@RubyOnRails:~/rails_project$ rake routes
 
                  Prefix Verb   URI Pattern                    Controller#Action
-
            script_index GET    /script(.:format)              script#index
-
                         POST   /script(.:format)              script#create
-
              new_script GET    /script/new(.:format)          script#new
-
             edit_script GET    /script/:id/edit(.:format)     script#edit
-
                  script GET    /script/:id(.:format)          script#show
-
                         PATCH  /script/:id(.:format)          script#update
-
                         PUT    /script/:id(.:format)          script#update
-
                         DELETE /script/:id(.:format)          script#destroy
-
             script_list GET    /script/list(.:format)         script#list
-
              script_new GET    /script/new(.:format)          script#new
-
           script_create POST   /script/create(.:format)       script#create
-
           script_update PATCH  /script/update(.:format)       script#update
-
                         GET    /script/list(.:format)         script#list
-
             script_show GET    /script/show(.:format)         script#show
-
             script_edit GET    /script/edit(.:format)         script#edit
-
           script_delete GET    /script/delete(.:format)       script#delete
-
                         GET    /script/update(.:format)       script#update
-
     script_show_clients GET    /script/show_clients(.:format) script#show_clients
 
