@@ -142,30 +142,30 @@ Database yml:
      adapter: postgresql
      encoding: unicode
 
-   development:
-     adapter: postgresql
-     encoding: unicode
-     database: library_development
-     username: rails
-     password: <% ENV['APP_DATABASE_PASSWORD'] %>
+    development:
+      adapter: postgresql
+      encoding: unicode
+      database: library_development
+      username: rails
+      password: <% ENV['APP_DATABASE_PASSWORD'] %>
 
-   production:
-     adapter: postgresql
-     encoding: unicode
-     database: library_production
-     username: rails
-     password: <% ENV['APP_DATABASE_PASSWORD'] %>
+    production:
+      adapter: postgresql
+      encoding: unicode
+      database: library_production
+      username: rails
+      password: <% ENV['APP_DATABASE_PASSWORD'] %>
 
-   test:
-     adapter: postgresql
-     encoding: unicode
-     database: library_test
-     username: rails
-     password: <% ENV['APP_DATABASE_PASSWORD'] %>
+    test:
+      adapter: postgresql
+      encoding: unicode
+      database: library_test
+      username: rails
+      password: <% ENV['APP_DATABASE_PASSWORD'] %>
 
 Route: 
 
-    Rails.application.routes.draw do
+     Rails.application.routes.draw do
         get 'script/list'
         get 'script/new'
         post 'script/create'
