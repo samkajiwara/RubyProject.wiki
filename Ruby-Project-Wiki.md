@@ -5,6 +5,82 @@ Technologies: Ruby on Rails, PostgreSQL.
 
 Website is hosted on a Digital Ocean Virtual Private Server running Ubuntu 16.04.
 
+Rails MVC setup:
+Model: Script (rails_project/app/models)
+    class Script < ActiveRecord::Base
+        belongs_to :client
+        validates_presence_of :input
+        validates_presence_of :description, :message=>"Error Message"
+
+    end
+
+Model: Client (rails_project/app/models)
+    class Client < ActiveRecord::Base
+        has_many :scripts
+    end
+
+View:
+Current Homepage Routed to
+-(rails_project/app/views/script/list.html.erb)
+    -checks for existing scripts
+    - if none "No Scripts Found"
+    - if existing it will print them in a list
+    - gives option to create new script
+    - (working on fixing this wiki entry)
+
+  <pre><% if @scripts.blank? %>
+            <p> No Scripts found. </p>
+         <% else % ></pre>
+            <p>Scripts:</p>
+         <ul id = "scripts">
+        <% @scripts.each do |c| %>
+         <li><%= link_to c.input, {:action => 'show', :id => c.id} -%></li>
+        <% end %>
+         </ul>
+       <% end %>
+      <p><%= link_to "Add new Script", {:action => 'new' }%></p></pre>
+
+Controllers: (rails_project/app/controllers)
+class ScriptsController < ApplicationController
+
+   def list
+      @scripts = Script.all
+   end
+
+   def show
+      @script = Script.find(params[:id])
+   end
+
+   def new
+      @script = Script.new
+      @clients = Client.all
+   end
+
+   def script_params
+      params.require(:scripts).permit(:input, :description, :subject_id, :created_at)
+   end
+
+   def index
+     if params[:status] == "activated"
+        @scripts = Script.activated
+     else
+        @scripts = Script.unactivated
+     end
+   end
+
+   def create
+      @script = Script.new(script_params)
+
+      if @script.save
+         redirect_to :action => 'list'
+      else
+         @clients = Client.all
+         render :action => 'new'
+      end
+   end
+
+   def edit
+
 Databases: library_development, library_production, library_test
 
 Tables: scripts, clients
@@ -32,7 +108,7 @@ Script Creation:
         end
       end
 
-Client Creation: 
+Client Table Creation: 
 - (project/db/migrate/20170418201427_clients.rb)
 - Holds different clients
 - Root client will be unaffected and can restore the table of user(s)
@@ -93,17 +169,17 @@ Current Homepage Routed to
 - if existing it will print them in a list
 - gives option to create new script
 - (working on fixing this wiki entry)
-    <pre><% if @scripts.blank? %></pre>
-         <pre> <p> No Scripts found. </p></pre>
-        <pre><% else % ></pre>
-         <pre> <p>Scripts:</p></pre>
-   <pre> <ul id = "scripts"></pre>
-      <pre>  <% @scripts.each do |c| %></pre>
-      <pre>      <li><%= link_to c.input, {:action => 'show', :id => c.id} -%></li></pre>
-     <pre>   <% end %></pre>
-    <pre></ul></pre>
-   <pre> <% end %></pre>
-   <pre> <p><%= link_to "Add new Script", {:action => 'new' }%></p></pre>
+  <pre><% if @scripts.blank? %>
+            <p> No Scripts found. </p>
+         <% else % ></pre>
+            <p>Scripts:</p>
+         <ul id = "scripts">
+        <% @scripts.each do |c| %>
+         <li><%= link_to c.input, {:action => 'show', :id => c.id} -%></li>
+        <% end %>
+         </ul>
+       <% end %>
+      <p><%= link_to "Add new Script", {:action => 'new' }%></p></pre>
 
 Route: 
 
@@ -118,4 +194,17 @@ Route:
         get 'script/delete'
         get 'script/update'
         get 'script/show_clients'
+    end
+
+Model: Script (rails_project/app/models)
+    class Script < ActiveRecord::Base
+        belongs_to :client
+        validates_presence_of :input
+        validates_presence_of :description, :message=>"Error Message"
+
+    end
+
+Model: Client (rails_project/app/models)
+    class Client < ActiveRecord::Base
+        has_many :scripts
     end
