@@ -6,18 +6,20 @@ Technologies: Ruby on Rails, PostgreSQL.
 Website is hosted on a Digital Ocean Virtual Private Server running Ubuntu 16.04.
 
 Rails MVC setup:
-Model: Script (rails_project/app/models)
-    class Script < ActiveRecord::Base
-        belongs_to :client
-        validates_presence_of :input
-        validates_presence_of :description, :message=>"Error Message"
 
-    end
+Model: Script (rails_project/app/models)
+
+class Script < ActiveRecord::Base
+    belongs_to :client
+    validates_presence_of :input
+    validates_presence_of :description, :message=>"Error Message"
+end
 
 Model: Client (rails_project/app/models)
-     class Client < ActiveRecord::Base
-         has_many :scripts
-     end
+     
+class Client < ActiveRecord::Base
+    has_many :scripts
+end
 
 View:
 Current Homepage Routed to
