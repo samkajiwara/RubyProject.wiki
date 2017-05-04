@@ -3,6 +3,8 @@ Welcome to the RubyProject wiki!
 
 Technologies: Ruby on Rails, PostgreSQL.
 
+Website is hosted on a Digital Ocean Virtual Private Server running Ubuntu 16.04.
+
 Databases: library_development, library_production, library_test
 
 Tables: scripts, clients
@@ -66,22 +68,22 @@ Database yml:
      adapter: postgresql
      encoding: unicode
      database: library_development
-     username: rubyuser
-     password: [**Your Password Here**]
+     username: rails
+     password: <% ENV['APP_DATABASE_PASSWORD'] %>
 
    production:
      adapter: postgresql
      encoding: unicode
      database: library_production
-     username: rubyuser
-     password: [**Your Password Here**]
+     username: rails
+     password: <% ENV['APP_DATABASE_PASSWORD'] %>
 
    test:
      adapter: postgresql
      encoding: unicode
      database: library_test
-     username: rubyuser
-     password: [**Your Password Here**]
+     username: rails
+     password: <% ENV['APP_DATABASE_PASSWORD'] %>
 
 
 Current Homepage Routed to
@@ -91,17 +93,17 @@ Current Homepage Routed to
 - if existing it will print them in a list
 - gives option to create new script
 - (working on fixing this wiki entry)
-    <pre><% if @scripts.blank? %>
-          <p> No Scripts found. </p>
-        <% else % >
-          <p>Scripts:</p>
-    <ul id = "scripts">
-        <% @scripts.each do |c| %>
-            <li><%= link_to c.input, {:action => 'show', :id => c.id} -%></li>
-        <% end %>
-    </ul>
-    <% end %>
-    <p><%= link_to "Add new Script", {:action => 'new' }%></p></pre>
+    <pre><% if @scripts.blank? %></pre>
+         <pre> <p> No Scripts found. </p></pre>
+        <pre><% else % ></pre>
+         <pre> <p>Scripts:</p></pre>
+   <pre> <ul id = "scripts"></pre>
+      <pre>  <% @scripts.each do |c| %></pre>
+      <pre>      <li><%= link_to c.input, {:action => 'show', :id => c.id} -%></li></pre>
+     <pre>   <% end %></pre>
+    <pre></ul></pre>
+   <pre> <% end %></pre>
+   <pre> <p><%= link_to "Add new Script", {:action => 'new' }%></p></pre>
 
 Route: 
 
