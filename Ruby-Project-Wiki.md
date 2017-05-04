@@ -15,9 +15,9 @@ Model: Script (rails_project/app/models)
     end
 
 Model: Client (rails_project/app/models)
-    class Client < ActiveRecord::Base
-        has_many :scripts
-    end
+     class Client < ActiveRecord::Base
+         has_many :scripts
+     end
 
 View:
 Current Homepage Routed to
