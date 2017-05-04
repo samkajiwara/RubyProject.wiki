@@ -29,57 +29,57 @@ Current Homepage Routed to
     - (working on fixing this wiki entry)
 
   <pre><% if @scripts.blank? %>
-            <p> No Scripts found. </p>
+            </p> No Scripts found. </p>
          <% else % ></pre>
-            <p>Scripts:</p>
-         <ul id = "scripts">
+            </p>Scripts:</p>
+         </ul id = "scripts">
         <% @scripts.each do |c| %>
-         <li><%= link_to c.input, {:action => 'show', :id => c.id} -%></li>
+         </li><%= link_to c.input, {:action => 'show', :id => c.id} -%></li>
         <% end %>
          </ul>
        <% end %>
-      <p><%= link_to "Add new Script", {:action => 'new' }%></p></pre>
+      </p><%= link_to "Add new Script", {:action => 'new' }%></p></pre>
 
 Controllers: (rails_project/app/controllers)
 class ScriptsController < ApplicationController
 
-   def list
-      @scripts = Script.all
-   end
+    def list
+       @scripts = Script.all
+    end
 
-   def show
-      @script = Script.find(params[:id])
-   end
+    def show
+       @script = Script.find(params[:id])
+    end
 
-   def new
-      @script = Script.new
-      @clients = Client.all
-   end
+    def new
+       @script = Script.new
+       @clients = Client.all
+    end
 
-   def script_params
-      params.require(:scripts).permit(:input, :description, :subject_id, :created_at)
-   end
+    def script_params
+       params.require(:scripts).permit(:input, :description, :subject_id, :created_at)
+    end
 
-   def index
-     if params[:status] == "activated"
-        @scripts = Script.activated
-     else
-        @scripts = Script.unactivated
-     end
-   end
-
-   def create
-      @script = Script.new(script_params)
-
-      if @script.save
-         redirect_to :action => 'list'
+    def index
+      if params[:status] == "activated"
+         @scripts = Script.activated
       else
-         @clients = Client.all
-         render :action => 'new'
+         @scripts = Script.unactivated
       end
-   end
+    end
 
-   def edit
+    def create
+       @script = Script.new(script_params)
+
+       if @script.save
+          redirect_to :action => 'list'
+       else
+          @clients = Client.all
+          render :action => 'new'
+       end
+    end
+
+    def edit
 
 Databases: library_development, library_production, library_test
 
@@ -161,26 +161,6 @@ Database yml:
      username: rails
      password: <% ENV['APP_DATABASE_PASSWORD'] %>
 
-
-Current Homepage Routed to
--list.html.erb
--checks for existing scripts
-- if none "No Scripts Found"
-- if existing it will print them in a list
-- gives option to create new script
-- (working on fixing this wiki entry)
-  <pre><% if @scripts.blank? %>
-            <p> No Scripts found. </p>
-         <% else % ></pre>
-            <p>Scripts:</p>
-         <ul id = "scripts">
-        <% @scripts.each do |c| %>
-         <li><%= link_to c.input, {:action => 'show', :id => c.id} -%></li>
-        <% end %>
-         </ul>
-       <% end %>
-      <p><%= link_to "Add new Script", {:action => 'new' }%></p></pre>
-
 Route: 
 
     Rails.application.routes.draw do
@@ -196,15 +176,25 @@ Route:
         get 'script/show_clients'
     end
 
-Model: Script (rails_project/app/models)
-    class Script < ActiveRecord::Base
-        belongs_to :client
-        validates_presence_of :input
-        validates_presence_of :description, :message=>"Error Message"
+When running rake routes:
+rails@RubyOnRails:~/rails_project$ rake routes
+             Prefix Verb   URI Pattern                    Controller#Action
+       script_index GET    /script(.:format)              script#index
+                    POST   /script(.:format)              script#create
+         new_script GET    /script/new(.:format)          script#new
+        edit_script GET    /script/:id/edit(.:format)     script#edit
+             script GET    /script/:id(.:format)          script#show
+                    PATCH  /script/:id(.:format)          script#update
+                    PUT    /script/:id(.:format)          script#update
+                    DELETE /script/:id(.:format)          script#destroy
+        script_list GET    /script/list(.:format)         script#list
+         script_new GET    /script/new(.:format)          script#new
+      script_create POST   /script/create(.:format)       script#create
+      script_update PATCH  /script/update(.:format)       script#update
+                    GET    /script/list(.:format)         script#list
+        script_show GET    /script/show(.:format)         script#show
+        script_edit GET    /script/edit(.:format)         script#edit
+      script_delete GET    /script/delete(.:format)       script#delete
+                    GET    /script/update(.:format)       script#update
+script_show_clients GET    /script/show_clients(.:format) script#show_clients
 
-    end
-
-Model: Client (rails_project/app/models)
-    class Client < ActiveRecord::Base
-        has_many :scripts
-    end
