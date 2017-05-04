@@ -7,23 +7,23 @@ Website is hosted on a Digital Ocean Virtual Private Server running Ubuntu 16.04
 
 Rails MVC setup:
 
-Model: Script (rails_project/app/models)
+Model: Script (rails_project/app/models):
 
-class Script < ActiveRecord::Base
-    belongs_to :client
-    validates_presence_of :input
-    validates_presence_of :description, :message=>"Error Message"
-end
+    class Script < ActiveRecord::Base
+        belongs_to :client
+        validates_presence_of :input
+        validates_presence_of :description, :message=>"Error Message"
+    end
 
-Model: Client (rails_project/app/models)
+Model: Client (rails_project/app/models):
      
-class Client < ActiveRecord::Base
-    has_many :scripts
-end
+    class Client < ActiveRecord::Base
+        has_many :scripts
+    end
 
 View:
 Current Homepage Routed to
--(rails_project/app/views/script/list.html.erb)
+-(rails_project/app/views/script/list.html.erb):
     -checks for existing scripts
     - if none "No Scripts Found"
     - if existing it will print them in a list
@@ -42,33 +42,33 @@ Current Homepage Routed to
        <% end %>
       </p><%= link_to "Add new Script", {:action => 'new' }%></p></pre>
 
-Controllers: (rails_project/app/controllers)
-class ScriptsController < ApplicationController
+Controllers: (rails_project/app/controllers):
+    class ScriptsController < ApplicationController
 
-    def list
-       @scripts = Script.all
-    end
+        def list
+           @scripts = Script.all
+        end
+    
+        def show
+           @script = Script.find(params[:id])
+        end
 
-    def show
-       @script = Script.find(params[:id])
-    end
+        def new
+           @script = Script.new
+           @clients = Client.all
+        end
 
-    def new
-       @script = Script.new
-       @clients = Client.all
-    end
+        def script_params
+           params.require(:scripts).permit(:input, :description, :subject_id, :created_at)
+        end
 
-    def script_params
-       params.require(:scripts).permit(:input, :description, :subject_id, :created_at)
-    end
-
-    def index
-      if params[:status] == "activated"
-         @scripts = Script.activated
-      else
-         @scripts = Script.unactivated
-      end
-    end
+        def index
+            if params[:status] == "activated"
+            @scripts = Script.activated
+          else
+             @scripts = Script.unactivated
+          end
+        end
 
     def create
        @script = Script.new(script_params)
@@ -179,24 +179,44 @@ Route:
     end
 
 When running rake routes:
+    
 rails@RubyOnRails:~/rails_project$ rake routes
-             Prefix Verb   URI Pattern                    Controller#Action
-       script_index GET    /script(.:format)              script#index
-                    POST   /script(.:format)              script#create
-         new_script GET    /script/new(.:format)          script#new
-        edit_script GET    /script/:id/edit(.:format)     script#edit
-             script GET    /script/:id(.:format)          script#show
-                    PATCH  /script/:id(.:format)          script#update
-                    PUT    /script/:id(.:format)          script#update
-                    DELETE /script/:id(.:format)          script#destroy
-        script_list GET    /script/list(.:format)         script#list
-         script_new GET    /script/new(.:format)          script#new
-      script_create POST   /script/create(.:format)       script#create
-      script_update PATCH  /script/update(.:format)       script#update
-                    GET    /script/list(.:format)         script#list
-        script_show GET    /script/show(.:format)         script#show
-        script_edit GET    /script/edit(.:format)         script#edit
-      script_delete GET    /script/delete(.:format)       script#delete
-                    GET    /script/update(.:format)       script#update
-script_show_clients GET    /script/show_clients(.:format) script#show_clients
+
+                 Prefix Verb   URI Pattern                    Controller#Action
+
+           script_index GET    /script(.:format)              script#index
+
+                        POST   /script(.:format)              script#create
+
+             new_script GET    /script/new(.:format)          script#new
+
+            edit_script GET    /script/:id/edit(.:format)     script#edit
+
+                 script GET    /script/:id(.:format)          script#show
+
+                        PATCH  /script/:id(.:format)          script#update
+
+                        PUT    /script/:id(.:format)          script#update
+
+                        DELETE /script/:id(.:format)          script#destroy
+
+            script_list GET    /script/list(.:format)         script#list
+
+             script_new GET    /script/new(.:format)          script#new
+
+          script_create POST   /script/create(.:format)       script#create
+
+          script_update PATCH  /script/update(.:format)       script#update
+
+                        GET    /script/list(.:format)         script#list
+
+            script_show GET    /script/show(.:format)         script#show
+
+            script_edit GET    /script/edit(.:format)         script#edit
+
+          script_delete GET    /script/delete(.:format)       script#delete
+
+                        GET    /script/update(.:format)       script#update
+
+    script_show_clients GET    /script/show_clients(.:format) script#show_clients
 
